@@ -216,28 +216,7 @@ Start the interactive conversation (the direct function call in `agent.py` is cu
 uv run python -c "import sys; sys.path.insert(0, 'agent'); from agent import run_conversation; run_conversation()"
 ```
 
-## Current limitations and production roadmap
 
-This is a portfolio prototype, not a deployed payment service. No verified aggregate accuracy or latency benchmark is claimed.
-
-Before publishing evaluation results, reconcile the mixed-refund golden case: it expects a $45 notebook for `user126`, while the fixture contains a $45 backpack. The evaluation rubric also needs to explicitly support partial refunds when only some requested items are eligible. Because the date tool uses the real clock, fixed purchase dates will eventually make previously eligible cases expire; freeze the evaluation clock for reproducible tests.
-
-| Priority | Proposed improvement |
-|---|---|
-| P0 | Enforce eligibility, item validation and refund amounts deterministically inside the transaction layer |
-| P0 | Add idempotency, authentication and authorization before real financial actions |
-| P0 | Correct golden fixtures and freeze time; add missing-user, boundary-date and future-date tests |
-| P1 | Add exact tool-argument and side-effect assertions; calibrate LLM judges with human labels |
-| P1 | Version prompts and datasets; introduce CI regression gates and held-out cases |
-| P2 | Track token cost, p95 latency, tool errors and quality drift; introduce durable state where required |
-
-## Key engineering takeaways
-
-- Evaluate both the agent's execution trajectory and its final answer.
-- Reuse a single execution across metrics to reduce redundant inference and improve comparability.
-- Separate business-policy violations, evaluator errors and infrastructure failures.
-- Use deterministic validation for financial invariants rather than relying exclusively on an LLM judge.
-- Treat prompts, evaluation datasets and thresholds as versioned engineering assets.
 
 ## References
 
